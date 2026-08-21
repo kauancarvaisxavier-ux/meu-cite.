@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .game {
+      text-align: center;
+    }
+
+    h1 {
+      color: #00ff66;
+      margin-bottom: 5px;
+    }
+
+    #score {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    canvas {
+      background: #000;
+      border: 3px solid #00ff66;
+      max-width: 90vw;
+      height: auto;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #00ff66;
+      color: #000;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00cc55;
+    }
+
+    .controls {
+      margin-top: 15px;
+    }
+
+    .controls button {
+      margin: 4px;
+      width: 55px;
+      height: 45px;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="game">
+    <h1>🐍 Snake</h1>
+    <div id="score">Pontuação: 0</div>
+
+    <canvas id="game" width="400" height="400"></canvas>
+
+    <br>
+    <button onclick="restart()">Recomeçar</button>
+
+    <div class="controls">
+      <div>
+        <button onclick="changeDirection('up')">⬆️</button>
+      </div>
+
+      <div>
+        <button onclick="changeDirection('left')">⬅️</button>
+        <button onclick="changeDirection('down')">⬇️</button>
+        <button onclick="changeDirection('right')">➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    const tamanho = 20;
+    const quantidade = canvas.width / tamanho;
+
+    let snake;
+    let food;
+    let direction;
+    let nextDirection;
+    let score;
+    let gameOver;
+
+    function restart() {
+      snake = [
+        { x: 10, y: 10 },
+        { x: 9, y: 10 },
+        { x: 8, y: 10 }
+      ];
+
+      food = criarComida();
+
+      direction = "right";
+      nextDirection = "right";
+
+      score = 0;
+      gameOver = false;
+
+      atualizarPontuacao();
+    }
+
+    function criarComida() {
+      let novaComida;
+
+      do {
+        novaComida = {
+          x: Math.floor(Math.random() * quantidade),
+          y: Math.floor(Math.random() * quantidade)
+        };
+      } while (
+        snake &&
+        snake.some(
+          parte => parte.x === novaComida.x &&
+                   parte.y === novaComida.y
+        )
+      );
+
+      return novaComida;
+    }
+
+    function changeDirection(novaDirecao) {
+      const opostas = {
+        up: "down",
+        down: "up",
+        left: "right",
+        right: "left"
+      };
+
+      if (novaDirecao !== opostas[direction]) {
+        nextDirection = novaDirecao;
+      }
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "ArrowUp" || event.key.toLowerCase() === "w") {
+        changeDirection("up");
+      }
+
+      if (event.key === "ArrowDown" || event.key.toLowerCase() === "s") {
+        changeDirection("down");
+      }
+
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+        changeDirection("left");
+      }
+
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+        changeDirection("right");
+      }
+
+      if (event.key === "Enter" && gameOver) {
+        restart();
+      }
+    });
+
+    function atualizarPontuacao() {
+      document.getElementById("score").textContent =
+        "Pontuação: " + score;
+    }
+
+    function atualizar() {
+      if (gameOver) return;
+
+      direction = nextDirection;
+
+      const cabeca = { ...snake[0] };
+
+      if (direction === "up") cabeca.y--;
+      if (direction === "down") cabeca.y++;
+      if (direction === "left") cabeca.x--;
+      if (direction === "right") cabeca.x++;
+
+      // Colisão com a parede
+      if (
+        cabeca.x < 0 ||
+        cabeca.x >= quantidade ||
+        cabeca.y < 0 ||
+        cabeca.y >= quantidade
+      ) {
+        terminarJogo();
+        return;
+      }
+
+      // Colisão com o próprio corpo
+      if (
+        snake.some(
+          parte => parte.x === cabeca.x &&
+                   parte.y === cabeca.y
+        )
+      ) {
+        terminarJogo();
+        return;
+      }
+
+      snake.unshift(cabeca);
+
+      // Comeu a comida
+      if (
+        cabeca.x === food.x &&
+        cabeca.y === food.y
+      ) {
+        score++;
+        atualizarPontuacao();
+        food = criarComida();
+      } else {
+        snake.pop();
+      }
+    }
+
+    function desenhar() {
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Comida
+      ctx.fillStyle = "#ff3333";
+      ctx.fillRect(
+        food.x * tamanho,
+        food.y * tamanho,
+        tamanho - 2,
+        tamanho - 2
+      );
+
+      // Cobra
+      snake.forEach((parte, index) => {
+        ctx.fillStyle = index === 0 ? "#00ff66" : "#00aa44";
+
+        ctx.fillRect(
+          parte.x * tamanho,
+          parte.y * tamanho,
+          tamanho - 2,
+          tamanho - 2
+        );
+      });
+
+      if (gameOver) {
+        ctx.fillStyle = "rgba(0,0,0,0.7)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 36px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          "GAME OVER",
+          canvas.width / 2,
+          canvas.height / 2
+        );
+
+        ctx.font = "18px Arial";
+        ctx.fillText(
+          "Clique em Recomeçar",
+          canvas.width / 2,
+          canvas.height / 2 + 40
+        );
+      }
+    }
+
+    function terminarJogo() {
+      gameOver = true;
+    }
+
+    function loop() {
+      atualizar();
+      desenhar();
+    }
+
+    restart();
+
+    setInterval(loop, 100);
+  </script>
+
+</body>
+</html>
