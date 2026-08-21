@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameZone - Portal de Jogos</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            🎮 Game<span>Zone</span>
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#jogos">Jogos</a>
+            <a href="#sobre">Sobre</a>
+        </nav>
+
+        <button class="login-btn">Entrar</button>
+    </header>
+
+
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <p class="subtitle">🔥 O MELHOR DO MUNDO DOS JOGOS</p>
+
+                <h1>
+                    Jogue.<br>
+                    <span>Divirta-se.</span><br>
+                    Conquiste.
+                </h1>
+
+                <p class="description">
+                    Descubra novos jogos, desafie seus amigos
+                    e entre em uma experiência gamer incrível.
+                </p>
+
+                <button class="play-btn" onclick="verJogos()">
+                    🎮 Explorar Jogos
+                </button>
+
+            </div>
+
+            <div class="hero-image">
+                <div class="controller">🎮</div>
+            </div>
+
+        </section>
+
+
+        <section class="games" id="jogos">
+
+            <div class="section-title">
+                <p>ESCOLHA SEU DESAFIO</p>
+                <h2>Jogos em destaque</h2>
+            </div>
+
+
+            <div class="game-grid">
+
+                <div class="game-card">
+                    <div class="game-image action">
+                        ⚔️
+                    </div>
+
+                    <div class="game-info">
+                        <span>Ação</span>
+                        <h3>Warrior Quest</h3>
+                        <p>Entre em uma aventura épica.</p>
+
+                        <button onclick="jogar('Warrior Quest')">
+                            Jogar agora
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="game-card">
+                    <div class="game-image racing">
+                        🏎️
+                    </div>
+
+                    <div class="game-info">
+                        <span>Corrida</span>
+                        <h3>Speed Rush</h3>
+                        <p>Supere seus adversários.</p>
+
+                        <button onclick="jogar('Speed Rush')">
+                            Jogar agora
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="game-card">
+                    <div class="game-image space">
+                        🚀
+                    </div>
+
+                    <div class="game-info">
+                        <span>Espaço</span>
+                        <h3>Galaxy Attack</h3>
+                        <p>Defenda a galáxia dos invasores.</p>
+
+                        <button onclick="jogar('Galaxy Attack')">
+                            Jogar agora
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="game-card">
+                    <div class="game-image puzzle">
+                        🧩
+                    </div>
+
+                    <div class="game-info">
+                        <span>Estratégia</span>
+                        <h3>Mind Puzzle</h3>
+                        <p>Teste sua inteligência.</p>
+
+                        <button onclick="jogar('Mind Puzzle')">
+                            Jogar agora
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="about" id="sobre">
+
+            <h2>Sobre o GameZone</h2>
+
+            <p>
+                O GameZone é um portal criado para reunir experiências
+                divertidas e desafios para todos os tipos de jogadores.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 GameZone — Todos os direitos reservados.</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
